@@ -100,9 +100,13 @@ $ kubectl set env deployment/camel-monitor-operator POLL_INTERVAL_SECONDS=30 -n 
 |----------|------|---------|-------------|
 | `CHECK_VERSION_UPGRADE` | boolean | true | Set to `true` to check if a new Camel version is available for each monitored application. |
 | `MAVEN_BASE_REPO_URL` | string | `https://repo1.maven.org/maven2` | Maven base repository to use. |
-| `CAMEL_MAIN_MAVEN_META_URL` | URL | `https://repo1.maven.org/maven2/org/apache/camel/camel-core/maven-metadata.xml` | Maven metadata used to find the latest Camel Main version. |
-| `CAMEL_QUARKUS_MAVEN_META_URL` | URL | `https://repo1.maven.org/maven2/io/quarkus/platform/quarkus-camel-bom/maven-metadata.xml` | Maven metadata used to find the latest Camel Quarkus version. |
-| `CAMEL_SPRING_BOOT_MAVEN_META_URL` | URL | `https://repo1.maven.org/maven2/org/apache/camel/springboot/camel-spring-boot-bom/maven-metadata.xml` | Maven metadata used to find the latest Camel Spring Boot version. |
+| `CAMEL_MAIN_MAVEN_GA` | `groupId:artifactId` | `org.apache.camel:camel-core` | Maven coordinates of the artifact used to find the latest Camel Main version. |
+| `CAMEL_QUARKUS_MAVEN_GA` | `groupId:artifactId` | `io.quarkus.platform:quarkus-camel-bom` | Maven coordinates of the artifact used to find the latest Camel Quarkus version. |
+| `CAMEL_SPRING_BOOT_MAVEN_GA` | `groupId:artifactId` | `org.apache.camel.springboot:camel-spring-boot-bom` | Maven coordinates of the artifact used to find the latest Camel Spring Boot version. |
+
+> NOTE: the operator reads the `maven-metadata.xml` of each artifact from `MAVEN_BASE_REPO_URL`. A value which is not formatted as `groupId:artifactId` makes the check fail, and the error is reported in the `UpgradeAvailable` condition.
+
+> NOTE: up to version 1.0.x the operator used `CAMEL_MAIN_MAVEN_META_URL`, `CAMEL_QUARKUS_MAVEN_META_URL` and `CAMEL_SPRING_BOOT_MAVEN_META_URL`, holding the full URL of the `maven-metadata.xml`. They were replaced by the variables above.
 
 ## Performance tuning
 
