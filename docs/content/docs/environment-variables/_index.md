@@ -104,10 +104,6 @@ $ kubectl set env deployment/camel-monitor-operator POLL_INTERVAL_SECONDS=30 -n 
 | `CAMEL_QUARKUS_MAVEN_GA` | `groupId:artifactId` | `io.quarkus.platform:quarkus-camel-bom` | Maven coordinates of the artifact used to find the latest Camel Quarkus version. |
 | `CAMEL_SPRING_BOOT_MAVEN_GA` | `groupId:artifactId` | `org.apache.camel.springboot:camel-spring-boot-bom` | Maven coordinates of the artifact used to find the latest Camel Spring Boot version. |
 
-> NOTE: the operator reads the `maven-metadata.xml` of each artifact from `MAVEN_BASE_REPO_URL`. A value which is not formatted as `groupId:artifactId` makes the check fail, and the error is reported in the `UpgradeAvailable` condition.
-
-> NOTE: up to version 1.0.x the operator used `CAMEL_MAIN_MAVEN_META_URL`, `CAMEL_QUARKUS_MAVEN_META_URL` and `CAMEL_SPRING_BOOT_MAVEN_META_URL`, holding the full URL of the `maven-metadata.xml`. They were replaced by the variables above.
-
 ## Performance tuning
 
 | Variable | Type | Default | Description |
