@@ -166,8 +166,6 @@ You can setup the environment variable `CHECK_VERSION_UPGRADE` (by default it is
 - CAMEL_QUARKUS_MAVEN_GA (`io.quarkus.platform:quarkus-camel-bom`)
 - CAMEL_SPRING_BOOT_MAVEN_GA (`org.apache.camel.springboot:camel-spring-boot-bom`)
 
-The `*_MAVEN_GA` variables are Maven coordinates in the `groupId:artifactId` form. The operator reads the `maven-metadata.xml` of each artifact from the base repository, for instance `https://repo1.maven.org/maven2/org/apache/camel/camel-core/maven-metadata.xml`. Up to version 1.0.x the operator used `CAMEL_MAIN_MAVEN_META_URL`, `CAMEL_QUARKUS_MAVEN_META_URL` and `CAMEL_SPRING_BOOT_MAVEN_META_URL` instead, holding the full URL of the `maven-metadata.xml`.
-
 The operator Pod must be able to reach those endpoints to make the feature work as expected.
 
 #### Application level
