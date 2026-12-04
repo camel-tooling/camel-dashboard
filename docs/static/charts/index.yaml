@@ -243,6 +243,51 @@ entries:
   - annotations:
       charts.openshift.io/name: Camel Dashboard on OpenShift
     apiVersion: v2
+    created: "2026-12-04T15:09:20.848478246Z"
+    dependencies:
+    - condition: camel-monitor-operator.enabled
+      name: camel-monitor-operator
+      repository: https://camel-tooling.github.io/camel-dashboard/charts
+      version: 1.0.0
+    - condition: camel-dashboard-console.enabled
+      name: camel-dashboard-console
+      repository: https://camel-tooling.github.io/camel-dashboard/charts
+      version: 1.0.0
+    - condition: hawtio-online-console-plugin.enabled
+      name: hawtio-online-console-plugin
+      repository: https://hawtio.github.io/hawtio-charts
+      version: 0.8.0
+    description: Helm umbrella chart for Camel Dashboard on OpenShift
+    digest: a205e4f713b3656ec57170e525305f115c211b0914d5bfbecc137a2e73901783
+    home: https://camel-tooling.github.io/camel-dashboard/
+    icon: https://raw.githubusercontent.com/camel-tooling/camel-dashboard-openshift-all/refs/heads/main/icons/logo.png
+    keywords:
+    - camel
+    - dashboard
+    - operator
+    - console
+    - integration
+    - hawtio
+    - jolokia
+    - jmx
+    - openshift
+    kubeVersion: '>= 1.35'
+    maintainers:
+    - email: gfournier@apache.org
+      name: gfournier
+    name: camel-dashboard-openshift-all
+    sources:
+    - https://github.com/camel-tooling/camel-dashboard
+    - https://github.com/camel-tooling/camel-monitor-operator
+    - https://github.com/camel-tooling/camel-dashboard-console
+    - https://github.com/hawtio/hawtio-online
+    type: application
+    urls:
+    - https://camel-tooling.github.io/camel-dashboard/charts/camel-dashboard-openshift-all-4.22.0.tgz
+    version: 4.22.0
+  - annotations:
+      charts.openshift.io/name: Camel Dashboard on OpenShift
+    apiVersion: v2
     created: "2026-06-03T12:01:08.130506348Z"
     dependencies:
     - condition: camel-monitor-operator.enabled
@@ -711,4 +756,4 @@ entries:
     urls:
     - https://camel-tooling.github.io/camel-dashboard/charts/camel-monitor-operator-0.2.0.tgz
     version: 0.2.0
-generated: "2026-10-30T09:11:07.958216666Z"
+generated: "2026-12-04T15:09:20.846410308Z"
