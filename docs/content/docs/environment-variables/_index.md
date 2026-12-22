@@ -121,3 +121,16 @@ $ kubectl set env deployment/camel-monitor-operator POLL_INTERVAL_SECONDS=30 -n 
 | Variable | Type | Default | Description |
 |----------|------|---------|-------------|
 | `OPENSHIFT_CONSOLE_PLUGIN_IMAGE` | string | none | Container image of the [Camel Dashboard Console](/camel-dashboard/docs/installation-guide/advanced/console/) plugin. When set, and the `ConsolePlugin` API is available in the cluster, the operator deploys the console plugin. The OLM installation provides this variable. |
+
+## E2E test (for project developers)
+
+We have a suite of test that is used to validate the majority of the features available on the project. Developers can change certain configuration depending the cluster or in general, the infrastructure, where the tests are running.
+
+| Variable | Type | Default | Description |
+|----------|------|---------|-------------|
+| `CAMEL_APP_VERSION` | string | | The container registry used for testing application samples (see https://github.com/camel-tooling/camel-dashboard-samples) |
+| `CAMEL_K_VERSION` | string | | The Camel K operator version used to build and deploy workloads via Camel K Integrations |
+| `RUNTIME_QUARKUS_TARGET_UPGRADE_VERSION` | string | | The latest version of Quarkus Platform at the moment of running the test |
+| `CAMEL_SB_TARGET_UPGRADE_VERSION` | string | | The latest version of Camel Spring Boot at the moment of running the test |
+| `CAMEL_MAIN_TARGET_UPGRADE_VERSION` | string | | The latest version of Camel (main) at the moment of running the test |
+| `E2E_SKIP_ROLE_PRIVILEGE` | string | false | Use true to run higher level privilege test (it may be required in some test, such as installation tests) |
